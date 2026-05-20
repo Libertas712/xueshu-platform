@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: xueshu-platform
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/xueshu?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 20050116
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: create  # 自动创建表（首次运行后改回 update）
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+# 服务器端口
+server:
+  port: 8080

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学枢 - 大校园闲置教辅循环平台 | 登录与注册</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto+Sans+SC', sans-serif;
+            background-color: #f0f4f8;
+            background-image: url("data:image/svg+xml,%0A%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232563eb' fill-opacity='0.03' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .form-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .input-focus:focus-within {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+<div class="text-center mb-8">
+<div class="flex items-center justify-center mb-2">
+<div class="bg-blue-600 p-3 rounded-2xl shadow-lg mr-3">
+<iconify-icon class="text-white text-4xl" icon="solar:book-bookmark-bold-duotone"></iconify-icon>
+</div>
+<h1 class="text-4xl font-bold text-slate-800 tracking-tight">学枢</h1>
+</div>
+<p class="text-slate-500 font-medium">让每一本教辅发挥余热，传递知识的温度</p>
+</div>
+<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden form-card border border-slate-100">
+<div class="flex border-b border-slate-100 bg-slate-50/50">
+<button class="flex-1 py-5 text-sm font-bold transition-all border-b-2 border-blue-600 text-blue-600" id="loginTab" onclick="switchTab('login')">
+                学子登录
+            </button>
+<button class="flex-1 py-5 text-sm font-bold transition-all border-b-2 border-transparent text-slate-400 hover:text-slate-600" id="registerTab" onclick="switchTab('register')">
+                新用户注册
+            </button>
+</div>
+<div class="p-8">
+<div class="space-y-6" id="loginForm">
+<div class="text-center mb-6">
+<h2 class="text-xl font-bold text-slate-800">欢迎回来</h2>
+<p class="text-sm text-slate-400 mt-1">请使用您的学号或手机号进行登录</p>
+</div>
+<div class="space-y-4">
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3.5 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:user-rounded-linear"></iconify-icon>
+<input id="loginUsername" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="学号 / 手机号" type="text"/>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3.5 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:lock-password-linear"></iconify-icon>
+<input id="loginPassword" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="请输入密码" type="password"/>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<label class="flex items-center text-slate-500 cursor-pointer">
+<input class="mr-2 rounded border-slate-300 text-blue-600" type="checkbox"/> 记住我
+                    </label>
+<a class="text-blue-600 hover:underline font-medium" href="#">忘记密码？</a>
+</div>
+<button onclick="login()" id="loginBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition-all transform hover:-translate-y-0.5 active:scale-95">
+                    立即登录
+                </button>
+<div class="relative flex items-center justify-center py-2">
+<span class="absolute px-3 bg-white text-xs text-slate-300">其他登录方式</span>
+<div class="w-full h-px bg-slate-100"></div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 flex items-center justify-center gap-2 border border-slate-100 py-3 rounded-xl hover:bg-slate-50 transition-all text-slate-600 text-sm">
+<iconify-icon class="text-lg" icon="logos:wechat"></iconify-icon> 微信
+                    </button>
+<button class="flex-1 flex items-center justify-center gap-2 border border-slate-100 py-3 rounded-xl hover:bg-slate-50 transition-all text-slate-600 text-sm">
+<iconify-icon class="text-lg" icon="logos:qq"></iconify-icon> QQ
+                    </button>
+</div>
+</div>
+<div class="hidden space-y-5" id="registerForm">
+<div class="text-center mb-4">
+<h2 class="text-xl font-bold text-slate-800">加入学枢平台</h2>
+<p class="text-sm text-slate-400 mt-1">需验证学生身份，仅限在校学生使用</p>
+</div>
+<div class="space-y-3.5 h-[420px] overflow-y-auto pr-2 custom-scrollbar">
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:id-card-linear"></iconify-icon>
+<input id="regUsername" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="学号 (如：20231001xxx)" type="text"/>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:phone-linear"></iconify-icon>
+<input id="regPhone" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="手机号绑定" type="tel"/>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:user-circle-linear"></iconify-icon>
+<input id="regNickname" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="昵称" type="text"/>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:case-minimalistic-linear"></iconify-icon>
+<select id="regMajor" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300 appearance-none">
+<option disabled="" selected="" value="">选择您的专业大类</option>
+<option value="计算机科学与技术">计算机科学与技术</option>
+<option value="软件工程">软件工程</option>
+<option value="电子信息工程">电子信息工程</option>
+<option value="数学与应用数学">数学与应用数学</option>
+<option value="英语">英语</option>
+</select>
+<iconify-icon class="text-slate-400 ml-2" icon="solar:alt-arrow-down-linear"></iconify-icon>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:lock-keyhole-linear"></iconify-icon>
+<input id="regPassword" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="设置登录密码" type="password"/>
+</div>
+<div class="input-focus flex items-center border border-slate-200 rounded-xl px-4 py-3 transition-all">
+<iconify-icon class="text-slate-400 text-xl mr-3" icon="solar:check-read-linear"></iconify-icon>
+<input id="regPasswordConfirm" class="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-300" placeholder="确认登录密码" type="password"/>
+</div>
+<div class="pt-2">
+<label class="flex items-start text-[11px] text-slate-400 leading-tight">
+<input id="agreeTerms" class="mt-0.5 mr-2 rounded border-slate-300 text-blue-600" type="checkbox"/>
+<span>我已阅读并同意 <a class="text-blue-600" href="#">《学枢平台使用协议》</a>、<a class="text-blue-600" href="#">《隐私政策》</a> 及学生身份真实性承诺。</span>
+</label>
+</div>
+</div>
+<button onclick="register()" id="registerBtn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-100 transition-all transform hover:-translate-y-0.5 active:scale-95 mt-4">
+                    完成注册
+                </button>
+</div>
+</div>
+</div>
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-4xl px-4">
+<div class="flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm mb-3">
+<iconify-icon class="text-blue-600 text-2xl" icon="solar:shield-check-linear"></iconify-icon>
+</div>
+<h3 class="text-sm font-bold text-slate-700">身份验证</h3>
+<p class="text-xs text-slate-400 mt-1">仅限校内学生，安全可靠</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm mb-3">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:chat-round-money-linear"></iconify-icon>
+</div>
+<h3 class="text-sm font-bold text-slate-700">诚信交易</h3>
+<p class="text-xs text-slate-400 mt-1">信用分体系，交易有保障</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm mb-3">
+<iconify-icon class="text-green-600 text-2xl" icon="solar:leaf-linear"></iconify-icon>
+</div>
+<h3 class="text-sm font-bold text-slate-700">循环环保</h3>
+<p class="text-xs text-slate-400 mt-1">减少纸张浪费，绿化校园</p>
+</div>
+</div>
+<footer class="mt-16 text-slate-400 text-xs text-center space-y-2">
+<p>© 2026年04月07日 学枢·大学校园闲置教辅循环平台</p>
+<p>由学子为学子打造 · 致力提升校园知识流转效率</p>
+</footer>
+<script>
+        function switchTab(type) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+
+            if (type === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTab.classList.add('border-blue-600', 'text-blue-600');
+                loginTab.classList.remove('border-transparent', 'text-slate-400');
+                registerTab.classList.remove('border-blue-600', 'text-blue-600');
+                registerTab.classList.add('border-transparent', 'text-slate-400');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerTab.classList.add('border-blue-600', 'text-blue-600');
+                registerTab.classList.remove('border-transparent', 'text-slate-400');
+                loginTab.classList.remove('border-blue-600', 'text-blue-600');
+                loginTab.classList.add('border-transparent', 'text-slate-400');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !password) {
+                alert('请填写用户名和密码！');
+                return;
+            }
+
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '登录中...';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('登录成功！', result);
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                    alert('登录成功！欢迎回来，' + result.user.nickname);
+                    window.location.href = '/';
+                } else {
+                    const error = await response.json();
+                    alert(error.message || '登录失败！');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('登录失败，请重试！');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '立即登录';
+            }
+        }
+
+        async function register() {
+            console.log('开始注册...');
+            const username = document.getElementById('regUsername').value;
+            const phone = document.getElementById('regPhone').value;
+            const nickname = document.getElementById('regNickname').value;
+            const major = document.getElementById('regMajor').value;
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            console.log('表单数据：', { username, phone, nickname, major, password, passwordConfirm, agreeTerms });
+
+            if (!username || !phone || !nickname || !major || !password || !passwordConfirm) {
+                alert('请填写所有必填项！');
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                alert('两次输入的密码不一致！');
+                return;
+            }
+
+            if (!agreeTerms) {
+                alert('请同意服务协议！');
+                return;
+            }
+
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '注册中...';
+
+            try {
+                console.log('发送注册请求...');
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        phone,
+                        nickname,
+                        major,
+                        studentId: username
+                    })
+                });
+
+                console.log('收到响应，状态码：', response.status);
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('注册成功！', result);
+                    alert('注册成功！请登录');
+                    switchTab('login');
+                } else {
+                    const error = await response.json();
+                    console.error('注册失败：', error);
+                    alert(error.message || '注册失败！');
+                }
+            } catch (error) {
+                console.error('注册请求出错：', error);
+                alert('注册失败，请重试！');
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = '完成注册';
+            }
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+    </style>
+</body>
+</html>

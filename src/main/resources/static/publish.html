@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>学枢 - 发布闲置教辅</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+    body { font-family: 'Noto+Sans+SC', sans-serif; background-color: #f8fafc; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .step-active { background-color: #2563eb; color: white; border-color: #2563eb; }
+    .step-completed { background-color: #10b981; color: white; border-color: #10b981; }
+</style>
+</head>
+<body class="min-h-screen pb-24">
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+<div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+<a href="/" class="flex items-center gap-1 text-slate-500 hover:text-blue-600 transition-all">
+<iconify-icon class="text-xl" icon="solar:alt-arrow-left-linear"></iconify-icon>
+<span class="text-sm font-medium">返回首页</span>
+</a>
+<span class="text-lg font-bold text-slate-800">发布闲置教辅</span>
+<div class="w-16"></div>
+</nav>
+<main class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+<div class="flex items-center justify-between mb-6">
+<div class="flex-1 flex items-center">
+<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">1</div>
+<div class="flex-1 h-0.5 bg-blue-600 mx-2"></div>
+</div>
+<div class="flex-1 flex items-center">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-sm font-bold">2</div>
+<div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+</div>
+<div class="flex-1 flex items-center">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-sm font-bold">3</div>
+</div>
+</div>
+<div class="flex justify-between text-xs text-slate-500 px-2 mb-6">
+<span class="text-blue-600 font-bold">填写信息</span>
+<span>上传图片</span>
+<span>提交审核</span>
+</div>
+<div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+<h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-blue-600 text-xl" icon="solar:qr-code-linear"></iconify-icon>
+ISBN 自动填充
+</h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="flex-1">
+<input type="text" id="isbnInput" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" placeholder="输入 ISBN 码（13位数字）">
+</div>
+<button onclick="autoFillByISBN()" class="px-5 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-all">自动填充</button>
+</div>
+<div id="autoFillPreview" class="hidden bg-slate-50 rounded-xl p-4 border border-blue-100">
+<div class="flex gap-4">
+<div class="w-20 h-28 bg-slate-200 rounded-lg overflow-hidden">
+<img id="previewCover" class="w-full h-full object-cover" src="">
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-sm font-bold text-slate-800" id="previewTitle">高等数学（第七版）上册</p>
+<p class="text-xs text-slate-500" id="previewAuthor">作者：同济大学数学系</p>
+<p class="text-xs text-slate-500" id="previewPublisher">出版社：高等教育出版社</p>
+</div>
+</div>
+</div>
+<div class="text-xs text-slate-400 flex items-center gap-1">
+<iconify-icon icon="solar:info-circle-linear"></iconify-icon>
+扫码或输入ISBN，系统将自动填充书名、作者、封面图
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-4">
+<h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-blue-600 text-xl" icon="solar:book-bookmark-linear"></iconify-icon>
+书籍信息
+</h3>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">书名 <span class="text-red-500">*</span></label>
+<input type="text" id="title" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="例如：高等数学、数据结构、考研英语...">
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">作者</label>
+<input type="text" id="author" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="作者姓名">
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">出版社</label>
+<input type="text" id="publisher" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="出版社名称">
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">ISBN</label>
+<input type="text" id="isbn" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="ISBN码">
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">学科类别</label>
+<select id="category" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 bg-white">
+<option value="工学类">工学类</option>
+<option value="理学类">理学类</option>
+<option value="经济管理类">经济管理类</option>
+<option value="文法与设计类">文法与设计类</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">专业方向</label>
+<select id="major" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 bg-white">
+<option>计算机科学与技术</option>
+<option>软件工程</option>
+<option>电子信息工程</option>
+<option>数学与应用数学</option>
+<option>英语</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">原价</label>
+<input type="number" id="originalPrice" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="¥">
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">售价 <span class="text-red-500">*</span></label>
+<input type="number" id="price" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="¥（0元表示免费赠送）">
+</div>
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">新旧程度</label>
+<div class="flex flex-wrap gap-2" id="conditionButtons">
+<button class="px-4 py-2 rounded-xl border text-sm transition-all bg-blue-600 text-white border-blue-600" data-condition="几乎全新">几乎全新</button>
+<button class="px-4 py-2 rounded-xl border text-sm transition-all border-slate-200 text-slate-600" data-condition="有笔记但不影响阅读">有笔记但不影响阅读</button>
+<button class="px-4 py-2 rounded-xl border text-sm transition-all border-slate-200 text-slate-600" data-condition="有破损/缺页">有破损/缺页</button>
+</div>
+</div>
+<div>
+<label class="text-sm font-medium text-slate-700 mb-1 block">图书描述</label>
+<textarea id="description" rows="3" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500" placeholder="描述书籍的情况..."></textarea>
+</div>
+</div>
+<div class="bg-blue-50 rounded-xl p-4 border border-blue-100">
+<div class="flex gap-3">
+<iconify-icon class="text-blue-600 text-xl" icon="solar:info-circle-linear"></iconify-icon>
+<div class="text-xs text-blue-700">
+<p class="font-bold mb-1">发布规则提醒</p>
+<p>1. 商品发布后立即上架</p>
+<p>2. 禁止售卖盗版书籍、违禁出版物</p>
+<p>3. 售价为0元将自动归类到"免费赠送"专区</p>
+</div>
+</div>
+</div>
+<div class="flex gap-4 pt-4">
+<button onclick="history.back()" class="flex-1 py-4 border border-slate-200 rounded-xl text-slate-600 font-bold hover:bg-slate-50 transition-all">暂不发布</button>
+<button onclick="submitPublish()" id="submitBtn" class="flex-1 bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">提交发布</button>
+</div>
+</main>
+<script>
+let selectedCondition = '几乎全新';
+let selectedHasNotes = 0;
+let selectedIsFree = 0;
+
+// 处理新旧程度选择
+document.getElementById('conditionButtons').addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON') {
+        const buttons = this.querySelectorAll('button');
+        buttons.forEach(b => {
+            b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+            b.classList.add('border-slate-200', 'text-slate-600');
+        });
+        e.target.classList.remove('border-slate-200', 'text-slate-600');
+        e.target.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+        selectedCondition = e.target.dataset.condition;
+        selectedHasNotes = selectedCondition.includes('笔记') ? 1 : 0;
+    }
+});
+
+function autoFillByISBN() {
+    const isbn = document.getElementById('isbnInput').value;
+    if (!isbn) {
+        alert('请输入ISBN码');
+        return;
+    }
+    document.getElementById('isbn').value = isbn;
+    document.getElementById('autoFillPreview').classList.remove('hidden');
+    document.getElementById('previewTitle').innerText = '高等数学（第七版）上册';
+    document.getElementById('previewAuthor').innerText = '作者：同济大学数学系';
+    document.getElementById('previewPublisher').innerText = '出版社：高等教育出版社';
+    document.getElementById('title').value = '高等数学（第七版）上册';
+    document.getElementById('author').value = '同济大学数学系';
+    document.getElementById('publisher').value = '高等教育出版社';
+}
+
+async function submitPublish() {
+    const title = document.getElementById('title').value;
+    const price = document.getElementById('price').value;
+    
+    if (!title || !price) {
+        alert('请填写书名和售价！');
+        return;
+    }
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerText = '发布中...';
+
+    try {
+        const bookData = {
+            sellerId: 1,
+            title: document.getElementById('title').value,
+            author: document.getElementById('author').value || '',
+            publisher: document.getElementById('publisher').value || '',
+            isbn: document.getElementById('isbn').value || '',
+            category: document.getElementById('category').value,
+            major: document.getElementById('major').value,
+            price: parseFloat(price),
+            originalPrice: parseFloat(document.getElementById('originalPrice').value) || null,
+            condition: selectedCondition,
+            hasNotes: selectedHasNotes,
+            isFree: parseFloat(price) === 0 ? 1 : 0,
+            description: document.getElementById('description').value || '',
+            status: 1
+        };
+
+        const response = await fetch('/api/books', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bookData)
+        });
+
+        if (response.ok) {
+            const result = await response.json();
+            console.log('发布成功！返回的数据：', result);
+            alert('发布成功！图书ID：' + result.id);
+            window.location.href = '/';
+        } else {
+            const errorText = await response.text();
+            console.error('发布失败！', errorText);
+            alert('发布失败，请重试！');
+        }
+    } catch (error) {
+        console.error(error);
+        alert('发布失败，请重试！');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = '提交发布';
+    }
+}
+</script>
+</body>
+</html>
