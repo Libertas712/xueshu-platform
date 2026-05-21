@@ -1,213 +1,329 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>学枢 - 个人学术中心</title>
-<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
-<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
-<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
-<style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-        body { font-family: 'Noto+Sans+SC', sans-serif; background-color: #f8fafc; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 学枢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+  </style>
 </head>
-<body class="min-h-screen pb-12">
-<nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
-<div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-<a class="flex items-center gap-1 text-slate-600" href="/">
-<iconify-icon class="text-xl" icon="solar:alt-arrow-left-linear"></iconify-icon>
-<span class="text-sm font-medium">返回大厅</span>
-</a>
-<span class="text-sm font-bold text-slate-800">个人学术中心</span>
-<button class="text-slate-600">
-<iconify-icon class="text-xl" icon="solar:settings-linear"></iconify-icon>
-</button>
-</div>
-</nav>
-<main class="max-w-4xl mx-auto p-4 space-y-6">
-<div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-<div class="flex flex-col md:flex-row items-center gap-6">
-<div class="relative">
-<div class="w-24 h-24 rounded-full border-4 border-blue-50 overflow-hidden shadow-inner">
-<img alt="Avatar" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/94b09210ce4b49eea051fb35c17f03ce.jpg"/>
-</div>
-<div class="absolute -bottom-1 -right-1 bg-blue-600 text-white p-1.5 rounded-full border-2 border-white">
-<iconify-icon class="text-xs" icon="solar:camera-linear"></iconify-icon>
-</div>
-</div>
-<div class="flex-1 text-center md:text-left space-y-1">
-<div class="flex items-center justify-center md:justify-start gap-2">
-<h2 class="text-2xl font-bold text-slate-800">陈小枢</h2>
-<span class="bg-blue-100 text-blue-600 text-[10px] font-bold px-2 py-0.5 rounded-full">Lv.3 资深藏书家</span>
-</div>
-<p class="text-slate-400 text-xs">学号：2023110294 | 计算机科学与技术学院</p>
-<div class="flex items-center justify-center md:justify-start gap-4 mt-3">
-<div class="text-center md:text-left">
-<span class="block text-lg font-bold text-slate-800">12</span>
-<span class="text-[10px] text-slate-400">已发布</span>
-</div>
-<div class="w-px h-6 bg-slate-100"></div>
-<div class="text-center md:text-left">
-<span class="block text-lg font-bold text-slate-800">8</span>
-<span class="text-[10px] text-slate-400">已售出</span>
-</div>
-<div class="w-px h-6 bg-slate-100"></div>
-<div class="text-center md:text-left">
-<span class="block text-lg font-bold text-slate-800">420</span>
-<span class="text-[10px] text-slate-400">累计节省(元)</span>
-</div>
-</div>
-</div>
-<div class="w-40 h-32 flex flex-col items-center justify-center bg-slate-50 rounded-2xl border border-slate-100">
-<span class="text-[10px] text-slate-400 font-medium mb-1 uppercase tracking-wider">学术信用分</span>
-<div class="relative">
-<span class="text-3xl font-black text-blue-600">98</span>
-<span class="text-xs text-blue-300 font-bold">/100</span>
-</div>
-<span class="text-[10px] text-emerald-500 font-bold mt-1">信用极好</span>
-</div>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="md:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-<div class="flex items-center justify-between mb-6">
-<h3 class="font-bold text-slate-800">订单与交易</h3>
-<div class="flex gap-4">
-<button class="text-xs font-bold text-blue-600 border-b-2 border-blue-600 pb-1">我是卖家</button>
-<button class="text-xs text-slate-400 pb-1">我是买家</button>
-</div>
-</div>
-<div class="space-y-4">
-<div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-2xl transition-all cursor-pointer border border-transparent hover:border-slate-100">
-<div class="w-12 h-16 rounded-lg bg-slate-100 overflow-hidden">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-</div>
-<div class="flex-1">
-<h4 class="text-sm font-bold text-slate-800">Java 核心技术卷 I</h4>
-<div class="flex items-center gap-2 mt-1">
-<span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">待面交</span>
-<span class="text-[10px] text-slate-400 uppercase tracking-tighter">04月05日 14:20</span>
-</div>
-</div>
-<div class="text-right">
-<p class="text-sm font-bold text-slate-800">¥45.00</p>
-<button class="text-[10px] text-blue-600 font-bold mt-1">联系买家</button>
-</div>
-</div>
-<div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-2xl transition-all cursor-pointer">
-<div class="w-12 h-16 rounded-lg bg-slate-100 overflow-hidden">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-</div>
-<div class="flex-1">
-<h4 class="text-sm font-bold text-slate-800">CET-4 核心词汇速记</h4>
-<div class="flex items-center gap-2 mt-1">
-<span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">已完成</span>
-<span class="text-[10px] text-slate-400 uppercase tracking-tighter">03月28日 09:15</span>
-</div>
-</div>
-<div class="text-right">
-<p class="text-sm font-bold text-slate-400">¥8.00</p>
-<button class="text-[10px] text-slate-300 font-bold mt-1">查看评价</button>
-</div>
-</div>
-</div>
-<button class="w-full mt-6 py-2 text-xs font-bold text-slate-400 hover:text-blue-600 transition-all">查看全部交易记录</button>
-</div>
-<div class="space-y-6">
-<div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-<h3 class="font-bold text-slate-800 mb-4">交易勋章</h3>
-<div class="grid grid-cols-3 gap-4">
-<div class="flex flex-col items-center gap-1 opacity-100">
-<div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
-<iconify-icon class="text-xl" icon="solar:medal-ribbon-bold"></iconify-icon>
-</div>
-<span class="text-[9px] text-slate-500 font-medium">初露锋芒</span>
-</div>
-<div class="flex flex-col items-center gap-1 opacity-100">
-<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-<iconify-icon class="text-xl" icon="solar:verified-check-bold"></iconify-icon>
-</div>
-<span class="text-[9px] text-slate-500 font-medium">身份认证</span>
-</div>
-<div class="flex flex-col items-center gap-1 opacity-30 grayscale">
-<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
-<iconify-icon class="text-xl" icon="solar:hand-stars-bold"></iconify-icon>
-</div>
-<span class="text-[9px] text-slate-400">十次成交</span>
-</div>
-</div>
-</div>
-<div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-5 text-white shadow-lg shadow-emerald-100">
-<div class="flex items-center justify-between mb-3">
-<h3 class="font-bold text-sm">漂流角</h3>
-<span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">进行中</span>
-</div>
-<p class="text-[10px] opacity-80 leading-relaxed mb-4">您有 2 本书籍放置超过30天，建议转入免费赠送专区，帮助学弟学妹。</p>
-<button class="w-full bg-white text-emerald-600 text-xs font-bold py-2.5 rounded-xl hover:shadow-lg transition-all">立即去赠送</button>
-</div>
-</div>
-</div>
-<div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-<div class="flex items-center justify-between mb-6">
-<h3 class="font-bold text-slate-800">正在出售 (4)</h3>
-<button class="text-xs font-bold text-blue-600">+ 发布新教辅</button>
-</div>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-<div class="space-y-2 group">
-<div class="relative aspect-[3/4] rounded-2xl bg-slate-50 overflow-hidden border border-slate-100">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-2">
-<button class="p-2 bg-white rounded-full text-blue-600"><iconify-icon icon="solar:pen-new-square-linear"></iconify-icon></button>
-<button class="p-2 bg-white rounded-full text-red-600"><iconify-icon icon="solar:trash-bin-trash-linear"></iconify-icon></button>
-</div>
-</div>
-<p class="text-[11px] font-bold text-slate-700 truncate">离散数学及其应用</p>
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-blue-600">¥18.0</span>
-<span class="text-[9px] text-slate-400">23 浏览</span>
-</div>
-</div>
-<div class="space-y-2 group">
-<div class="relative aspect-[3/4] rounded-2xl bg-slate-50 overflow-hidden border border-slate-100">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-</div>
-<p class="text-[11px] font-bold text-slate-700 truncate">计算机组成原理</p>
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-blue-600">¥22.0</span>
-<span class="text-[9px] text-slate-400">15 浏览</span>
-</div>
-</div>
-<div class="space-y-2 group">
-<div class="relative aspect-[3/4] rounded-2xl bg-slate-50 overflow-hidden border border-slate-100">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-</div>
-<p class="text-[11px] font-bold text-slate-700 truncate">高等数学（上册）</p>
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-blue-600">¥15.0</span>
-<span class="text-[9px] text-slate-400">8 浏览</span>
-</div>
-</div>
-<div class="space-y-2 group">
-<div class="relative aspect-[3/4] rounded-2xl bg-slate-50 overflow-hidden border border-slate-100">
-<img alt="Book" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-07/ead30b02f3eb4097b73794c076b6b7c2.jpg"/>
-</div>
-<p class="text-[11px] font-bold text-slate-700 truncate">大学物理实验指导</p>
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-blue-600">¥10.0</span>
-<span class="text-[9px] text-slate-400">32 浏览</span>
-</div>
-</div>
-</div>
-</div>
-</main>
-<footer class="max-w-4xl mx-auto px-4 mt-8 pb-8 text-center">
-<div class="flex items-center justify-center gap-6 mb-4">
-<a class="text-xs text-slate-400 hover:text-blue-600" href="#">帮助中心</a>
-<a class="text-xs text-slate-400 hover:text-blue-600" href="#">举报投诉</a>
-<a class="text-xs text-slate-400 hover:text-blue-600" href="#">联系客服</a>
-</div>
-<p class="text-[10px] text-slate-300 uppercase tracking-widest">XueShu Platform · Powered by Student Community · 2026.04.07</p>
-</footer>
+<body class="bg-slate-50 min-h-screen">
+  <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <div class="bg-blue-600 p-1.5 rounded-lg">
+          <iconify-icon class="text-white text-2xl" icon="solar:book-bookmark-bold-duotone"></iconify-icon>
+        </div>
+        <span class="text-xl font-bold text-slate-800">学枢</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/">
+          <iconify-icon class="text-2xl" icon="solar:home-linear"></iconify-icon>
+          <span class="text-[10px]">首页</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/publish">
+          <iconify-icon class="text-2xl" icon="solar:plus-square-linear"></iconify-icon>
+          <span class="text-[10px]">发布</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/messages">
+          <iconify-icon class="text-2xl" icon="solar:chat-round-line-linear"></iconify-icon>
+          <span class="text-[10px]">消息</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-blue-600" href="/profile">
+          <iconify-icon class="text-2xl" icon="solar:user-circle-linear"></iconify-icon>
+          <span class="text-[10px]">我的</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside class="lg:w-64 shrink-0">
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-col items-center mb-6">
+            <div class="w-20 h-20 rounded-full border-4 border-blue-100 overflow-hidden mb-3">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-800" id="profileNickname">测试用户</h3>
+            <p class="text-sm text-slate-400" id="profileStudentId">学号</p>
+          </div>
+          <div class="space-y-2">
+            <button id="tabMyBooks" class="w-full flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-xl font-medium">
+              <iconify-icon class="text-lg" icon="solar:book-open-linear"></iconify-icon>
+              <span>我的发布</span>
+            </button>
+            <button id="tabCollections" class="w-full flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-colors">
+              <iconify-icon class="text-lg" icon="solar:star-linear"></iconify-icon>
+              <span>我的收藏</span>
+            </button>
+            <button id="tabSettings" class="w-full flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-colors">
+              <iconify-icon class="text-lg" icon="solar:settings-linear"></iconify-icon>
+              <span>账户设置</span>
+            </button>
+            <button id="btnLogout" class="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors mt-4">
+              <iconify-icon class="text-lg" icon="solar:log-out-linear"></iconify-icon>
+              <span>退出登录</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="flex-1">
+        <div id="myBooksTab" class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-slate-800">我的发布</h2>
+            <a href="/publish" class="flex items-center gap-2 text-blue-600 hover:text-blue-700 text-sm font-medium">
+              <iconify-icon class="text-lg" icon="solar:plus-circle-linear"></iconify-icon>
+              发布新书
+            </a>
+          </div>
+          <div id="myBooksList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          </div>
+        </div>
+
+        <div id="collectionsTab" class="bg-white rounded-2xl p-6 shadow-sm hidden">
+          <h2 class="text-xl font-bold text-slate-800 mb-6">我的收藏</h2>
+          <div id="collectionsList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          </div>
+        </div>
+
+        <div id="settingsTab" class="bg-white rounded-2xl p-6 shadow-sm hidden">
+          <h2 class="text-xl font-bold text-slate-800 mb-6">账户设置</h2>
+          <form id="profileForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">昵称</label>
+              <input type="text" id="editNickname" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">手机号</label>
+              <input type="tel" id="editPhone" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">邮箱</label>
+              <input type="email" id="editEmail" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">专业</label>
+              <input type="text" id="editMajor" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            </div>
+            <div class="flex gap-4">
+              <button type="button" id="btnUpdateProfile" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors">
+                保存修改
+              </button>
+              <button type="button" id="btnChangePassword" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-medium hover:bg-slate-200 transition-colors">
+                修改密码
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    function checkLogin() {
+      if (!user || !user.id) {
+        window.location.href = '/xueshu_auth.html';
+        return false;
+      }
+      return true;
+    }
+
+    function loadUserInfo() {
+      document.getElementById('profileNickname').textContent = user.nickname || '用户';
+      document.getElementById('profileStudentId').textContent = user.studentId || '';
+      document.getElementById('editNickname').value = user.nickname || '';
+      document.getElementById('editPhone').value = user.phone || '';
+      document.getElementById('editEmail').value = user.email || '';
+      document.getElementById('editMajor').value = user.major || '';
+    }
+
+    function loadMyBooks() {
+      fetch(`/api/books/user/${user.id}`)
+        .then(res => res.json())
+        .then(books => {
+          const list = document.getElementById('myBooksList');
+          if (books.length === 0) {
+            list.innerHTML = `
+              <div class="col-span-4 text-center py-12 text-slate-400">
+                <iconify-icon class="text-6xl mb-4" icon="solar:book-linear"></iconify-icon>
+                <p>还没有发布图书</p>
+                <a href="/publish" class="inline-block mt-4 text-blue-600 hover:text-blue-700">去发布</a>
+              </div>
+            `;
+            return;
+          }
+          list.innerHTML = books.map(book => `
+            <div class="bg-slate-50 rounded-xl p-3 cursor-pointer hover:shadow-md transition-all" onclick="goToBookDetail(${book.id})">
+              <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-3 bg-white flex items-center justify-center">
+                <iconify-icon class="text-5xl text-slate-300" icon="solar:book-linear"></iconify-icon>
+              </div>
+              <h4 class="text-sm font-bold text-slate-800 line-clamp-1 mb-1">${book.title}</h4>
+              <p class="text-[10px] text-slate-400 mb-2">${book.author || ''}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-bold text-blue-600">¥${book.price}</span>
+                <span class="text-[10px] px-2 py-1 rounded-full ${book.status === 'AVAILABLE' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">
+                  ${book.status === 'AVAILABLE' ? '在售' : '已售出'}
+                </span>
+              </div>
+            </div>
+          `).join('');
+        })
+        .catch(err => console.error('获取我的图书失败：', err));
+    }
+
+    function loadCollections() {
+      fetch(`/api/collections/user/${user.id}`)
+        .then(res => res.json())
+        .then(books => {
+          const list = document.getElementById('collectionsList');
+          if (books.length === 0) {
+            list.innerHTML = `
+              <div class="col-span-4 text-center py-12 text-slate-400">
+                <iconify-icon class="text-6xl mb-4" icon="solar:star-linear"></iconify-icon>
+                <p>还没有收藏图书</p>
+              </div>
+            `;
+            return;
+          }
+          list.innerHTML = books.map(book => `
+            <div class="bg-slate-50 rounded-xl p-3 cursor-pointer hover:shadow-md transition-all" onclick="goToBookDetail(${book.id})">
+              <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-3 bg-white flex items-center justify-center">
+                <iconify-icon class="text-5xl text-slate-300" icon="solar:book-linear"></iconify-icon>
+              </div>
+              <h4 class="text-sm font-bold text-slate-800 line-clamp-1 mb-1">${book.title}</h4>
+              <p class="text-[10px] text-slate-400 mb-2">${book.author || ''}</p>
+              <div class="flex items-center gap-1">
+                <span class="text-lg font-bold text-blue-600">¥${book.price}</span>
+              </div>
+            </div>
+          `).join('');
+        })
+        .catch(err => console.error('获取收藏失败：', err));
+    }
+
+    function goToBookDetail(bookId) {
+      window.location.href = `/book_detail.html?id=${bookId}`;
+    }
+
+    document.getElementById('tabMyBooks').addEventListener('click', function() {
+      document.getElementById('tabMyBooks').classList.add('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabMyBooks').classList.remove('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabCollections').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabCollections').classList.add('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabSettings').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabSettings').classList.add('text-slate-600', 'hover:bg-slate-50');
+      
+      document.getElementById('myBooksTab').classList.remove('hidden');
+      document.getElementById('collectionsTab').classList.add('hidden');
+      document.getElementById('settingsTab').classList.add('hidden');
+    });
+
+    document.getElementById('tabCollections').addEventListener('click', function() {
+      document.getElementById('tabCollections').classList.add('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabCollections').classList.remove('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabMyBooks').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabMyBooks').classList.add('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabSettings').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabSettings').classList.add('text-slate-600', 'hover:bg-slate-50');
+      
+      document.getElementById('collectionsTab').classList.remove('hidden');
+      document.getElementById('myBooksTab').classList.add('hidden');
+      document.getElementById('settingsTab').classList.add('hidden');
+      loadCollections();
+    });
+
+    document.getElementById('tabSettings').addEventListener('click', function() {
+      document.getElementById('tabSettings').classList.add('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabSettings').classList.remove('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabMyBooks').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabMyBooks').classList.add('text-slate-600', 'hover:bg-slate-50');
+      document.getElementById('tabCollections').classList.remove('bg-blue-50', 'text-blue-600');
+      document.getElementById('tabCollections').classList.add('text-slate-600', 'hover:bg-slate-50');
+      
+      document.getElementById('settingsTab').classList.remove('hidden');
+      document.getElementById('myBooksTab').classList.add('hidden');
+      document.getElementById('collectionsTab').classList.add('hidden');
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', function() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '/xueshu_auth.html';
+    });
+
+    document.getElementById('btnUpdateProfile').addEventListener('click', function() {
+      const data = {
+        nickname: document.getElementById('editNickname').value,
+        phone: document.getElementById('editPhone').value,
+        email: document.getElementById('editEmail').value,
+        major: document.getElementById('editMajor').value
+      };
+
+      fetch(`/api/users/${user.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(result => {
+        if (result.success) {
+          alert('修改成功');
+          const updatedUser = {...user, ...data};
+          localStorage.setItem('user', JSON.stringify(updatedUser));
+          loadUserInfo();
+        } else {
+          alert(result.message || '修改失败');
+        }
+      })
+      .catch(err => {
+        console.error('修改失败：', err);
+        alert('修改失败');
+      });
+    });
+
+    document.getElementById('btnChangePassword').addEventListener('click', function() {
+      const oldPassword = prompt('请输入旧密码：');
+      if (!oldPassword) return;
+      
+      const newPassword = prompt('请输入新密码：');
+      if (!newPassword) return;
+
+      fetch('/api/users/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          userId: user.id,
+          oldPassword: oldPassword,
+          newPassword: newPassword
+        })
+      })
+      .then(res => res.json())
+      .then(result => {
+        alert(result.message);
+      })
+      .catch(err => {
+        console.error('修改密码失败：', err);
+        alert('修改密码失败');
+      });
+    });
+
+    if (checkLogin()) {
+      loadUserInfo();
+      loadMyBooks();
+    }
+  </script>
 </body>
 </html>

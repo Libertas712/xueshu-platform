@@ -2,30 +2,32 @@ package com.xueshu.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+
 import java.time.LocalDateTime;
 
-@Data
 @Entity
 @Table(name = "messages")
+@Data
 public class Message {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "from_user_id", nullable = false)
-    private Long fromUserId;
+    @Column(name = "sender_id", nullable = false)
+    private Long senderId;
 
-    @Column(name = "to_user_id", nullable = false)
-    private Long toUserId;
+    @Column(name = "receiver_id", nullable = false)
+    private Long receiverId;
 
-    @Column(columnDefinition = "text", nullable = false)
+    @Column(name = "book_id")
+    private Long bookId;
+
+    @Column(nullable = false, length = 1000)
     private String content;
 
-    @Column(columnDefinition = "tinyint default 0")
-    private Integer isRead = 0;
-
-    @Column(columnDefinition = "tinyint default 0")
-    private Integer isDeleted = 0;
+    @Column(name = "is_read")
+    private Boolean isRead = false;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>求购墙 - 学枢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+  <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <div class="bg-blue-600 p-1.5 rounded-lg">
+          <iconify-icon class="text-white text-2xl" icon="solar:book-bookmark-bold-duotone"></iconify-icon>
+        </div>
+        <span class="text-xl font-bold text-slate-800">学枢</span>
+      </a>
+      <div class="hidden md:flex flex-1 max-w-xl mx-8">
+        <div class="w-full relative">
+          <iconify-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl" icon="solar:magnifer-linear"></iconify-icon>
+          <input id="searchInput" class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition-all" placeholder="搜索求购图书..." type="text"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/">
+          <iconify-icon class="text-2xl" icon="solar:home-linear"></iconify-icon>
+          <span class="text-[10px]">首页</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-blue-600" href="/wanted">
+          <iconify-icon class="text-2xl" icon="solar:compass-linear"></iconify-icon>
+          <span class="text-[10px]">求购墙</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/messages">
+          <iconify-icon class="text-2xl" icon="solar:chat-round-line-linear"></iconify-icon>
+          <span class="text-[10px]">消息</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/profile">
+          <iconify-icon class="text-2xl" icon="solar:user-circle-linear"></iconify-icon>
+          <span class="text-[10px]">我的</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800">求购墙</h1>
+        <p class="text-slate-500 text-sm mt-1">发布你想要的图书，等待他人联系你</p>
+      </div>
+      <a href="/publish_wanted" class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-blue-700 transition-colors">
+        <iconify-icon icon="solar:plus-circle-linear"></iconify-icon>
+        发布求购
+      </a>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 mb-6 shadow-sm">
+      <div class="flex flex-wrap gap-3">
+        <button class="filter-btn active px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">全部</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">工学类</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">理学类</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">文学类</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">管理学类</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">经济学类</button>
+        <button class="filter-btn px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200">法学类</button>
+      </div>
+    </div>
+
+    <div id="wantedList" class="space-y-4">
+    </div>
+
+    <div id="loading" class="flex flex-col items-center justify-center py-20">
+      <iconify-icon class="text-6xl text-blue-600 mb-4 animate-spin" icon="solar:loader-circle-bold"></iconify-icon>
+      <p class="text-slate-500">加载中...</p>
+    </div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 px-6 py-2 flex items-center justify-between z-50">
+    <a href="/" class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:home-2-bold"></iconify-icon>
+      <span class="text-[10px] font-bold">首页</span>
+    </a>
+    <button class="flex flex-col items-center gap-1 text-blue-600">
+      <iconify-icon class="text-2xl" icon="solar:compass-linear"></iconify-icon>
+      <span class="text-[10px]">求购墙</span>
+    </button>
+    <a href="/publish" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white -mt-4 shadow-lg">
+      <iconify-icon class="text-2xl" icon="solar:plus-bold"></iconify-icon>
+    </a>
+    <button class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:message-circle-linear"></iconify-icon>
+      <span class="text-[10px]">消息</span>
+    </button>
+    <a href="/profile" class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:user-circle-linear"></iconify-icon>
+      <span class="text-[10px]">我的</span>
+    </a>
+  </nav>
+
+  <div id="detailModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[80vh] overflow-y-auto">
+      <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-800">求购详情</h3>
+        <button id="closeModal" class="text-slate-400 hover:text-slate-600">
+          <iconify-icon class="text-2xl" icon="solar:close-circle-linear"></iconify-icon>
+        </button>
+      </div>
+      <div id="detailContent" class="p-6">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentCategory = '';
+    let currentKeyword = '';
+
+    function loadWantedList() {
+      document.getElementById('wantedList').innerHTML = '';
+      document.getElementById('loading').style.display = 'flex';
+
+      let url = '/api/wanted';
+      const params = [];
+      if (currentCategory) params.push(`category=${encodeURIComponent(currentCategory)}`);
+      if (currentKeyword) params.push(`keyword=${encodeURIComponent(currentKeyword)}`);
+      if (params.length > 0) url += '?' + params.join('&');
+
+      fetch(url)
+        .then(res => res.json())
+        .then(wantedList => {
+          document.getElementById('loading').style.display = 'none';
+          
+          if (wantedList.length === 0) {
+            document.getElementById('wantedList').innerHTML = `
+              <div class="bg-white rounded-2xl p-12 text-center">
+                <iconify-icon class="text-6xl text-slate-300 mb-4" icon="solar:search-linear"></iconify-icon>
+                <p class="text-slate-500">暂无求购信息</p>
+              </div>
+            `;
+            return;
+          }
+
+          document.getElementById('wantedList').innerHTML = wantedList.map(item => `
+            <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="showDetail(${item.id})">
+              <div class="flex gap-4">
+                <div class="w-20 h-24 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center shrink-0">
+                  <iconify-icon class="text-4xl text-blue-600" icon="solar:book-open-linear"></iconify-icon>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 class="font-bold text-slate-800 text-lg">${item.title}</h3>
+                      ${item.author ? `<p class="text-sm text-slate-500 mt-1">作者：${item.author}</p>` : ''}
+                    </div>
+                    <div class="text-right shrink-0">
+                      ${item.maxPrice ? `<p class="text-lg font-bold text-orange-500">最高 ¥${item.maxPrice}</p>` : ''}
+                      <p class="text-xs text-slate-400 mt-1">${formatDate(item.createdAt)}</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    ${item.category ? `<span class="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded-full">${item.category}</span>` : ''}
+                    ${item.major ? `<span class="px-2 py-1 bg-green-50 text-green-600 text-xs rounded-full">${item.major}</span>` : ''}
+                    ${item.grade ? `<span class="px-2 py-1 bg-purple-50 text-purple-600 text-xs rounded-full">${item.grade}</span>` : ''}
+                  </div>
+                  <p class="text-sm text-slate-500 mt-3 line-clamp-2">${item.description || '暂无描述'}</p>
+                  <div class="flex items-center gap-4 mt-3 text-xs text-slate-400">
+                    <span><iconify-icon class="text-sm mr-1" icon="solar:eye-linear"></iconify-icon>${item.viewCount || 0} 浏览</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        })
+        .catch(err => {
+          console.error('加载求购列表失败：', err);
+          document.getElementById('loading').style.display = 'none';
+        });
+    }
+
+    function showDetail(id) {
+      fetch(`/api/wanted/${id}`)
+        .then(res => res.json())
+        .then(item => {
+          document.getElementById('detailContent').innerHTML = `
+            <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center mb-4">
+              <iconify-icon class="text-6xl text-blue-600" icon="solar:book-open-linear"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800">${item.title}</h3>
+            ${item.author ? `<p class="text-slate-500 mt-2">作者：${item.author}</p>` : ''}
+            ${item.isbn ? `<p class="text-slate-500">ISBN：${item.isbn}</p>` : ''}
+            
+            <div class="flex flex-wrap gap-2 mt-4">
+              ${item.category ? `<span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm rounded-full">${item.category}</span>` : ''}
+              ${item.major ? `<span class="px-3 py-1 bg-green-50 text-green-600 text-sm rounded-full">${item.major}</span>` : ''}
+              ${item.grade ? `<span class="px-3 py-1 bg-purple-50 text-purple-600 text-sm rounded-full">${item.grade}</span>` : ''}
+            </div>
+
+            ${item.maxPrice ? `
+              <div class="mt-4 p-4 bg-orange-50 rounded-xl">
+                <p class="text-sm text-orange-600">期望最高价格</p>
+                <p class="text-2xl font-bold text-orange-500">¥${item.maxPrice}</p>
+              </div>
+            ` : ''}
+
+            ${item.description ? `
+              <div class="mt-4">
+                <p class="text-sm text-slate-500">详细描述</p>
+                <p class="text-slate-700 mt-2">${item.description}</p>
+              </div>
+            ` : ''}
+
+            <div class="flex items-center gap-4 mt-4 text-sm text-slate-400">
+              <span><iconify-icon class="text-sm mr-1" icon="solar:eye-linear"></iconify-icon>${item.viewCount || 0} 浏览</span>
+              <span><iconify-icon class="text-sm mr-1" icon="solar:calendar-linear"></iconify-icon>${formatDate(item.createdAt)}</span>
+            </div>
+
+            <button id="contactWanterBtn" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+              <iconify-icon icon="solar:message-circle-bold"></iconify-icon>
+              联系求购者
+            </button>
+          `;
+
+          document.getElementById('detailModal').classList.remove('hidden');
+
+          document.getElementById('contactWanterBtn').addEventListener('click', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.id) {
+              alert('请先登录');
+              window.location.href = '/xueshu_auth.html';
+              return;
+            }
+            window.location.href = `/messages.html?sellerId=${item.userId}&bookId=`;
+          });
+        })
+        .catch(err => console.error('加载详情失败：', err));
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'bg-blue-50', 'text-blue-600'));
+        this.classList.add('active', 'bg-blue-50', 'text-blue-600');
+        currentCategory = this.textContent === '全部' ? '' : this.textContent;
+        loadWantedList();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        currentKeyword = this.value.trim();
+        loadWantedList();
+      }
+    });
+
+    document.getElementById('closeModal').addEventListener('click', function() {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    loadWantedList();
+  </script>
+</body>
+</html>

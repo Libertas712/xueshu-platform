@@ -25,13 +25,17 @@
 <div class="hidden md:flex flex-1 max-w-xl mx-8">
 <div class="w-full relative">
 <iconify-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl" icon="solar:magnifer-linear"></iconify-icon>
-<input class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition-all" placeholder="搜索书名、ISBN、课程名称或专业..." type="text"/>
+<input id="searchInput" class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition-all" placeholder="搜索书名、ISBN、课程名称或专业..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-5">
 <a class="relative p-1 text-slate-600 hover:text-blue-600 transition-all" href="#">
 <iconify-icon class="text-2xl" icon="solar:bell-linear"></iconify-icon>
 <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</a>
+<a class="hidden md:flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 transition-all" href="/wanted">
+<iconify-icon class="text-2xl" icon="solar:compass-linear"></iconify-icon>
+<span class="text-[10px]">求购墙</span>
 </a>
 <a class="flex items-center gap-2 group" href="/profile" id="userProfileLink">
 <div class="w-9 h-9 rounded-full border-2 border-blue-100 overflow-hidden">
@@ -93,10 +97,10 @@
 <iconify-icon class="text-2xl" icon="solar:home-2-bold"></iconify-icon>
 <span class="text-[10px] font-bold">首页</span>
 </button>
-<button class="flex flex-col items-center gap-1 text-slate-400">
+<a href="/wanted" class="flex flex-col items-center gap-1 text-slate-400">
 <iconify-icon class="text-2xl" icon="solar:compass-linear"></iconify-icon>
 <span class="text-[10px]">求购墙</span>
-</button>
+</a>
 <div class="w-12"></div>
 <a class="flex flex-col items-center gap-1 text-slate-400" href="/messages">
 <iconify-icon class="text-2xl" icon="solar:chat-round-line-linear"></iconify-icon>
@@ -118,38 +122,144 @@ function checkLoginStatus() {
 }
 checkLoginStatus();
 
-console.log('开始获取图书列表...');
-fetch('/api/books')
-  .then(res => res.json())
-  .then(books => {
-    console.log('获取到的图书列表：', books);
-    const bookList = document.getElementById('bookList');
-    if (books.length === 0) {
-      bookList.innerHTML = `
-        <div class="col-span-4 text-center py-12 text-slate-400">
-          <iconify-icon class="text-6xl mb-4" icon="solar:book-linear"></iconify-icon>
-          <p>暂无图书，快去发布吧！</p>
-        </div>
-      `;
-      return;
+// 加载图书列表
+function loadBooks(keyword = '') {
+  console.log('开始获取图书列表...', keyword ? `关键词: ${keyword}` : '');
+  
+  let url = '/api/books';
+  const params = [];
+  
+  if (keyword) {
+    params.push(`keyword=${encodeURIComponent(keyword)}`);
+  }
+  
+  // 获取当前登录用户ID
+  const user = localStorage.getItem('user');
+  if (user) {
+    const userData = JSON.parse(user);
+    if (userData.id) {
+      params.push(`currentUserId=${userData.id}`);
     }
-    bookList.innerHTML = books.map(book => `
-      <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group">
-        <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-3 bg-slate-100 flex items-center justify-center">
-          <iconify-icon class="text-6xl text-slate-300" icon="solar:book-linear"></iconify-icon>
-        </div>
-        <h4 class="text-sm font-bold text-slate-800 line-clamp-1 mb-1">${book.title}</h4>
-        <p class="text-[11px] text-slate-400 mb-2">${book.author || ''}</p>
-        <div class="flex items-center justify-between">
-          <div class="flex items-baseline gap-1">
-            <span class="text-lg font-bold text-blue-600">¥${book.price}</span>
-            ${book.originalPrice ? `<span class="text-[10px] text-slate-300 line-through">¥${book.originalPrice}</span>` : ''}
+  }
+  
+  if (params.length > 0) {
+    url += '?' + params.join('&');
+  }
+  
+  fetch(url)
+    .then(res => res.json())
+    .then(books => {
+      console.log('获取到的图书列表：', books);
+      const bookList = document.getElementById('bookList');
+      
+      // 更新标题
+      const titleElement = document.querySelector('h3.font-bold');
+      if (titleElement) {
+        titleElement.innerHTML = keyword ? 
+          `搜索结果 <span class="text-sm font-normal text-slate-500">"${keyword}" (${books.length}本)</span>` : 
+          '最新发布';
+      }
+      
+      if (books.length === 0) {
+        bookList.innerHTML = `
+          <div class="col-span-4 text-center py-12 text-slate-400">
+            <iconify-icon class="text-6xl mb-4" icon="solar:book-linear"></iconify-icon>
+            <p>${keyword ? '没有找到相关图书' : '暂无图书，快去发布吧！'}</p>
+          </div>
+        `;
+        return;
+      }
+      
+      bookList.innerHTML = books.map(book => `
+        <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group cursor-pointer" onclick="goToBookDetail(${book.id})">
+          <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-3 bg-slate-100 flex items-center justify-center">
+            <iconify-icon class="text-6xl text-slate-300" icon="solar:book-linear"></iconify-icon>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800 line-clamp-1 mb-1">${book.title}</h4>
+          <p class="text-[11px] text-slate-400 mb-2">${book.author || ''}</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-baseline gap-1">
+              <span class="text-lg font-bold text-blue-600">¥${book.price}</span>
+              ${book.originalPrice ? `<span class="text-[10px] text-slate-300 line-through">¥${book.originalPrice}</span>` : ''}
+            </div>
           </div>
         </div>
-      </div>
-    `).join('');
-  })
-  .catch(err => console.error('获取图书列表失败：', err));
+      `).join('');
+    })
+    .catch(err => console.error('获取图书列表失败：', err));
+}
+
+// 初始加载
+loadBooks();
+
+// 搜索功能
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    const keyword = this.value.trim();
+    loadBooks(keyword);
+  }
+});
+
+  // 跳转到图书详情页
+  function goToBookDetail(bookId) {
+    window.location.href = `/book_detail.html?id=${bookId}`;
+  }
+
+  // 检查登录状态
+  function checkLoginStatus() {
+    const user = localStorage.getItem('user');
+    const userNickname = document.getElementById('userNickname');
+    const userProfileLink = document.getElementById('userProfileLink');
+    
+    if (user) {
+      const userData = JSON.parse(user);
+      if (userNickname) {
+        userNickname.textContent = userData.nickname || userData.username;
+      }
+      
+      // 添加退出登录按钮
+      if (userProfileLink && !document.getElementById('logoutBtn')) {
+        const logoutBtn = document.createElement('button');
+        logoutBtn.id = 'logoutBtn';
+        logoutBtn.innerHTML = '<iconify-icon class="text-xl" icon="solar:logout-linear"></iconify-icon>';
+        logoutBtn.className = 'ml-4 p-1 text-slate-600 hover:text-red-600 transition-all';
+        logoutBtn.onclick = logout;
+        userProfileLink.parentNode.insertBefore(logoutBtn, userProfileLink.nextSibling);
+      }
+    } else {
+      // 未登录，跳转到登录页
+      if (userNickname) {
+        userNickname.textContent = '登录';
+      }
+      if (userProfileLink) {
+        userProfileLink.href = '/auth';
+      }
+    }
+  }
+
+  // 退出登录
+  async function logout() {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+    } catch (error) {
+      console.error('退出登录请求失败：', error);
+    }
+    
+    // 清除本地存储
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    
+    alert('退出登录成功！');
+    window.location.href = '/auth';
+  }
+
+  // 页面加载时检查登录状态
+  checkLoginStatus();
 </script>
 </body>
 </html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布求购 - 学枢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+  <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <button onclick="window.location.href='/wanted'" class="text-slate-400 hover:text-slate-600">
+          <iconify-icon class="text-2xl" icon="solar:arrow-left-linear"></iconify-icon>
+        </button>
+        <span class="text-xl font-bold text-slate-800">发布求购</span>
+      </div>
+      <button id="submitBtn" class="bg-blue-600 text-white px-5 py-2 rounded-xl font-medium hover:bg-blue-700 transition-colors">
+        发布
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-2xl mx-auto px-4 py-6">
+    <form id="wantedForm" class="space-y-5">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <iconify-icon class="text-blue-600" icon="solar:book-open-linear"></iconify-icon>
+          图书信息
+        </h3>
+        
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">书名 *</label>
+          <input type="text" id="title" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="输入书名">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">作者</label>
+            <input type="text" id="author" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="作者姓名">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">ISBN</label>
+            <input type="text" id="isbn" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="ISBN编号">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <iconify-icon class="text-blue-600" icon="solar:tags-linear"></iconify-icon>
+          分类信息
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">学科分类</label>
+            <select id="category" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="">请选择分类</option>
+              <option value="工学类">工学类</option>
+              <option value="理学类">理学类</option>
+              <option value="文学类">文学类</option>
+              <option value="管理学类">管理学类</option>
+              <option value="经济学类">经济学类</option>
+              <option value="法学类">法学类</option>
+              <option value="教育学类">教育学类</option>
+              <option value="历史学类">历史学类</option>
+              <option value="哲学类">哲学类</option>
+              <option value="医学类">医学类</option>
+              <option value="农学类">农学类</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">专业</label>
+            <input type="text" id="major" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="所属专业">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">适用年级</label>
+          <select id="grade" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="">请选择年级</option>
+            <option value="大一">大一</option>
+            <option value="大二">大二</option>
+            <option value="大三">大三</option>
+            <option value="大四">大四</option>
+            <option value="研究生">研究生</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <iconify-icon class="text-blue-600" icon="solar:wallet-linear"></iconify-icon>
+          价格期望
+        </h3>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">最高期望价格</label>
+          <div class="flex items-center gap-2">
+            <span class="text-lg text-slate-500">¥</span>
+            <input type="number" id="maxPrice" step="0.01" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="0.00">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <iconify-icon class="text-blue-600" icon="solar:file-text-linear"></iconify-icon>
+          补充说明
+        </h3>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">详细描述</label>
+          <textarea id="description" rows="4" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none" placeholder="描述你想要的图书，比如成色要求、是否需要笔记等..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-colors">
+        确认发布求购
+      </button>
+    </form>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    function checkLogin() {
+      if (!user || !user.id) {
+        alert('请先登录');
+        window.location.href = '/xueshu_auth.html';
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('wantedForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const title = document.getElementById('title').value.trim();
+      if (!title) {
+        alert('请输入书名');
+        return;
+      }
+
+      const data = {
+        userId: user.id,
+        title: title,
+        author: document.getElementById('author').value.trim(),
+        isbn: document.getElementById('isbn').value.trim(),
+        category: document.getElementById('category').value,
+        major: document.getElementById('major').value.trim(),
+        grade: document.getElementById('grade').value,
+        maxPrice: document.getElementById('maxPrice').value ? parseFloat(document.getElementById('maxPrice').value) : null,
+        description: document.getElementById('description').value.trim()
+      };
+
+      fetch('/api/wanted', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(result => {
+        if (result.success) {
+          alert('发布成功');
+          window.location.href = '/wanted';
+        } else {
+          alert(result.message || '发布失败');
+        }
+      })
+      .catch(err => {
+        console.error('发布失败：', err);
+        alert('发布失败');
+      });
+    });
+
+    checkLogin();
+  </script>
+</body>
+</html>

@@ -1,314 +1,297 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>学枢 - 站内私信</title>
-<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
-<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-    body { font-family: 'Noto+Sans+SC', sans-serif; background-color: #f8fafc; }
-    .chat-bubble-me {
-        background-color: #2563eb;
-        color: white;
-        border-radius: 20px 20px 4px 20px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>消息 - 学枢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
-    .chat-bubble-other {
-        background-color: #f1f5f9;
-        color: #1e293b;
-        border-radius: 20px 20px 20px 4px;
+    .chat-container {
+      height: calc(100vh - 180px);
     }
-    .active-conversation {
-        background-color: #eff6ff;
-        border-left: 3px solid #2563eb;
+    .messages-area {
+      height: calc(100vh - 280px);
+      overflow-y: auto;
     }
-</style>
+  </style>
 </head>
-<body class="min-h-screen pb-0">
-<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-<div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-<a href="/" class="flex items-center gap-1 text-slate-500 hover:text-blue-600 transition-all">
-<iconify-icon class="text-xl" icon="solar:alt-arrow-left-linear"></iconify-icon>
-<span class="text-sm font-medium">返回</span>
-</a>
-<span class="text-lg font-bold text-slate-800">站内信</span>
-<div class="w-16"></div>
-</div>
-</nav>
-<div class="max-w-6xl mx-auto flex h-[calc(100vh-64px)]">
-    <div class="w-full md:w-80 bg-white border-r border-slate-100 flex flex-col">
-        <div class="p-4 border-b border-slate-100">
-            <div class="relative">
-                <iconify-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl" icon="solar:magnifer-linear"></iconify-icon>
-                <input type="text" placeholder="搜索聊天记录..." class="w-full bg-slate-100 rounded-full py-2 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-            </div>
+<body class="bg-slate-50 min-h-screen">
+  <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <div class="bg-blue-600 p-1.5 rounded-lg">
+          <iconify-icon class="text-white text-2xl" icon="solar:book-bookmark-bold-duotone"></iconify-icon>
         </div>
-        <div class="flex-1 overflow-y-auto">
-            <div class="flex items-center gap-3 p-4 border-b border-slate-50 cursor-pointer active-conversation hover:bg-slate-50 transition-all" onclick="switchConversation('李学长')">
-                <div class="relative">
-                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                        <iconify-icon class="text-blue-600 text-2xl" icon="solar:user-circle-linear"></iconify-icon>
-                    </div>
-                    <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                        <p class="text-sm font-bold text-slate-800">李学长</p>
-                        <span class="text-[10px] text-slate-400">10:24</span>
-                    </div>
-                    <p class="text-xs text-slate-500 truncate">你好，请问这本书还在吗？</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3 p-4 border-b border-slate-50 cursor-pointer hover:bg-slate-50 transition-all" onclick="switchConversation('王老师')">
-                <div class="relative">
-                    <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
-                        <iconify-icon class="text-emerald-600 text-2xl" icon="solar:user-circle-linear"></iconify-icon>
-                    </div>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                        <p class="text-sm font-bold text-slate-800">王老师</p>
-                        <span class="text-[10px] text-slate-400">昨天</span>
-                    </div>
-                    <p class="text-xs text-slate-500 truncate">好的，谢谢你！</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3 p-4 border-b border-slate-50 cursor-pointer hover:bg-slate-50 transition-all" onclick="switchConversation('计算机学院-小张')">
-                <div class="relative">
-                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
-                        <iconify-icon class="text-purple-600 text-2xl" icon="solar:user-circle-linear"></iconify-icon>
-                    </div>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                        <p class="text-sm font-bold text-slate-800">计算机学院-小张</p>
-                        <span class="text-[10px] text-slate-400">昨天</span>
-                    </div>
-                    <p class="text-xs text-slate-500 truncate">好的，那今晚8点图书馆见</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3 p-4 border-b border-slate-50 cursor-pointer hover:bg-slate-50 transition-all" onclick="switchConversation('树莓派爱好者')">
-                <div class="relative">
-                    <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                        <iconify-icon class="text-orange-600 text-2xl" icon="solar:user-circle-linear"></iconify-icon>
-                    </div>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                        <p class="text-sm font-bold text-slate-800">树莓派爱好者</p>
-                        <span class="text-[10px] text-slate-400">周二</span>
-                    </div>
-                    <p class="text-xs text-slate-500 truncate">您好，请问这本书还有吗？</p>
-                </div>
-            </div>
-        </div>
+        <span class="text-xl font-bold text-slate-800">学枢</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/">
+          <iconify-icon class="text-2xl" icon="solar:home-linear"></iconify-icon>
+          <span class="text-[10px]">首页</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/publish">
+          <iconify-icon class="text-2xl" icon="solar:plus-square-linear"></iconify-icon>
+          <span class="text-[10px]">发布</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-blue-600" href="/messages">
+          <iconify-icon class="text-2xl" icon="solar:chat-round-line-linear"></iconify-icon>
+          <span class="text-[10px]">消息</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="/profile">
+          <iconify-icon class="text-2xl" icon="solar:user-circle-linear"></iconify-icon>
+          <span class="text-[10px]">我的</span>
+        </a>
+      </div>
     </div>
-    <div class="hidden md:flex flex-1 flex-col bg-white">
-        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                    <iconify-icon class="text-blue-600 text-2xl" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-                <div>
-                    <p class="text-sm font-bold text-slate-800" id="chatContactName">李学长</p>
-                    <p class="text-[10px] text-slate-400">在线</p>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <iconify-icon class="text-xl text-slate-500" icon="solar:phone-linear"></iconify-icon>
-                <iconify-icon class="text-xl text-slate-500" icon="solar:menu-dots-bold"></iconify-icon>
-            </div>
-        </div>
-        <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/50" id="chatMessages">
-            <div class="flex items-start gap-2">
-                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-blue-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-                <div class="max-w-[70%]">
-                    <div class="chat-bubble-other px-4 py-2 text-sm">
-                        你好，请问《高等数学》第八版下册还在吗？
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1">10:20</p>
-                </div>
-            </div>
-            <div class="flex items-start gap-2 justify-end">
-                <div class="max-w-[70%] text-right">
-                    <div class="chat-bubble-me px-4 py-2 text-sm">
-                        在的，书况很好，只有前几章有笔记
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1 text-right">10:22</p>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-emerald-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-            </div>
-            <div class="flex items-start gap-2">
-                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-blue-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-                <div class="max-w-[70%]">
-                    <div class="chat-bubble-other px-4 py-2 text-sm">
-                        多少钱？可以面交吗？
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1">10:24</p>
-                </div>
-            </div>
-            <div class="flex items-start gap-2 justify-end">
-                <div class="max-w-[70%] text-right">
-                    <div class="chat-bubble-me px-4 py-2 text-sm">
-                        18元，可以在二食堂门口面交
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1 text-right">10:25</p>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-emerald-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-            </div>
-        </div>
-        <div class="px-4 py-2 border-t border-slate-100 bg-white">
-            <div class="flex gap-2 mb-3 overflow-x-auto hide-scrollbar">
-                <button class="quick-reply-btn px-3 py-1.5 bg-slate-100 rounded-full text-xs text-slate-600 whitespace-nowrap hover:bg-blue-100 hover:text-blue-600 transition-all" data-reply="书还在，请问需要吗？">📖 书还在吗？</button>
-                <button class="quick-reply-btn px-3 py-1.5 bg-slate-100 rounded-full text-xs text-slate-600 whitespace-nowrap hover:bg-blue-100 hover:text-blue-600 transition-all" data-reply="第八版下册，9成新，18元">💰 价格多少？</button>
-                <button class="quick-reply-btn px-3 py-1.5 bg-slate-100 rounded-full text-xs text-slate-600 whitespace-nowrap hover:bg-blue-100 hover:text-blue-600 transition-all" data-reply="可以在二食堂门口、图书馆一楼面交">📍 哪里交易？</button>
-                <button class="quick-reply-btn px-3 py-1.5 bg-slate-100 rounded-full text-xs text-slate-600 whitespace-nowrap hover:bg-blue-100 hover:text-blue-600 transition-all" data-reply="前3章有笔记，不影响阅读">📝 有笔记吗？</button>
-            </div>
-            <div class="flex items-center gap-3">
-                <button class="p-2 text-slate-500 hover:text-blue-600 transition-all">
-                    <iconify-icon class="text-2xl" icon="solar:gallery-linear"></iconify-icon>
-                </button>
-                <input type="text" id="messageInput" placeholder="输入消息...（敏感词会自动拦截）" class="flex-1 border border-slate-200 rounded-full px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-                <button id="sendBtn" class="p-2 bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-blue-700 transition-all">
-                    <iconify-icon class="text-xl" icon="solar:send-linear"></iconify-icon>
-                </button>
-            </div>
-            <p class="text-[10px] text-slate-400 mt-2 text-center">⚠️ 为保障交易安全，请勿在聊天中透露微信/QQ/手机号等联系方式</p>
-        </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div id="conversationsList" class="bg-white rounded-2xl shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-800">消息列表</h2>
+      </div>
+      <div id="conversationsContainer">
+      </div>
     </div>
-    <div class="md:hidden flex-1 flex items-center justify-center bg-white">
-        <div class="text-center p-8">
-            <iconify-icon class="text-6xl text-slate-300 mb-3" icon="solar:chat-round-dots-linear"></iconify-icon>
-            <p class="text-slate-400 text-sm">点击左侧会话开始聊天</p>
-            <p class="text-xs text-slate-300 mt-1">支持发送图片和快捷回复</p>
+  </main>
+
+  <div id="chatModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl w-full max-w-2xl mx-4 h-[600px] flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button id="backToList" class="text-slate-400 hover:text-slate-600">
+            <iconify-icon class="text-2xl" icon="solar:arrow-left-linear"></iconify-icon>
+          </button>
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+              <iconify-icon class="text-blue-600" icon="solar:user-circle-bold"></iconify-icon>
+            </div>
+            <div>
+              <p class="font-medium text-slate-800" id="chatPartnerName">用户名</p>
+              <p class="text-xs text-slate-400" id="chatBookTitle"></p>
+            </div>
+          </div>
         </div>
+        <button id="closeChat" class="text-slate-400 hover:text-slate-600">
+          <iconify-icon class="text-2xl" icon="solar:close-circle-linear"></iconify-icon>
+        </button>
+      </div>
+      
+      <div id="messagesArea" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+      </div>
+      
+      <div class="p-4 bg-white border-t border-slate-100">
+        <form id="messageForm" class="flex gap-3">
+          <input type="text" id="messageInput" placeholder="输入消息..." 
+                 class="flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+          <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors">
+            发送
+          </button>
+        </form>
+      </div>
     </div>
-</div>
-<script>
-    const sensitiveWords = ['微信', 'QQ', '手机号', '电话号码', '加我', '私聊', 'wx', 'qq号', '电话', '手机'];
-    const sendBtn = document.getElementById('sendBtn');
-    const messageInput = document.getElementById('messageInput');
-    const chatMessages = document.getElementById('chatMessages');
-    function isSensitive(content) {
-        for (let word of sensitiveWords) {
-            if (content.includes(word)) {
-                return true;
-            }
-        }
+  </div>
+
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 px-6 py-2 flex items-center justify-between z-50">
+    <a href="/" class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:home-2-bold"></iconify-icon>
+      <span class="text-[10px] font-bold">首页</span>
+    </a>
+    <button class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:compass-linear"></iconify-icon>
+      <span class="text-[10px]">求购墙</span>
+    </button>
+    <div class="w-12"></div>
+    <button class="flex flex-col items-center gap-1 text-blue-600">
+      <iconify-icon class="text-2xl" icon="solar:message-circle-linear"></iconify-icon>
+      <span class="text-[10px]">消息</span>
+    </button>
+    <a href="/profile" class="flex flex-col items-center gap-1 text-slate-400">
+      <iconify-icon class="text-2xl" icon="solar:user-circle-linear"></iconify-icon>
+      <span class="text-[10px]">我的</span>
+    </a>
+  </nav>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    let currentChatPartnerId = null;
+    let currentBookId = null;
+
+    function checkLogin() {
+      if (!user || !user.id) {
+        window.location.href = '/xueshu_auth.html';
         return false;
+      }
+      return true;
     }
-    function addMessage(content, isMe = true) {
-        const now = new Date();
-        const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
-        const messageDiv = document.createElement('div');
-        messageDiv.className = `flex items-start gap-2 ${isMe ? 'justify-end' : ''}`;
-        if (isMe) {
-            messageDiv.innerHTML = `
-                <div class="max-w-[70%] text-right">
-                    <div class="chat-bubble-me px-4 py-2 text-sm">
-                        ${content}
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1 text-right">${timeStr}</p>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-emerald-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
+
+    function loadConversations() {
+      fetch(`/api/messages/conversations/${user.id}`)
+        .then(res => res.json())
+        .then(conversations => {
+          const container = document.getElementById('conversationsContainer');
+          
+          if (conversations.length === 0) {
+            container.innerHTML = `
+              <div class="text-center py-12 text-slate-400">
+                <iconify-icon class="text-6xl mb-4" icon="solar:chat-round-dots-linear"></iconify-icon>
+                <p>暂无消息</p>
+                <p class="text-sm mt-2">去图书详情页联系卖家吧</p>
+              </div>
             `;
-        } else {
-            messageDiv.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    <iconify-icon class="text-blue-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                </div>
-                <div class="max-w-[70%]">
-                    <div class="chat-bubble-other px-4 py-2 text-sm">
-                        ${content}
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-1">${timeStr}</p>
-                </div>
-            `;
-        }
-        chatMessages.appendChild(messageDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-    function sendMessage() {
-        const content = messageInput.value.trim();
-        if (!content) return;
-        if (isSensitive(content)) {
-            alert('⚠️ 检测到敏感词（如联系方式），为保障您的交易安全，请勿透露微信/QQ/手机号。请使用站内信交流。');
             return;
-        }
-        addMessage(content, true);
-        messageInput.value = '';
-        setTimeout(() => {
-            addMessage('好的，谢谢！我们确认下交易地点吧', false);
-        }, 1000);
-    }
-    sendBtn.addEventListener('click', sendMessage);
-    messageInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') sendMessage();
-    });
-    document.querySelectorAll('.quick-reply-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const replyText = this.getAttribute('data-reply');
-            messageInput.value = replyText;
-            sendMessage();
-        });
-    });
-    function switchConversation(name) {
-        const contactName = document.getElementById('chatContactName');
-        if (contactName) contactName.innerText = name;
-        if (chatMessages) {
-            chatMessages.innerHTML = `
-                <div class="text-center text-slate-400 text-sm py-10">
-                    <iconify-icon class="text-4xl mx-auto mb-2" icon="solar:chat-round-dots-linear"></iconify-icon>
-                    <p>与 ${name} 的聊天记录</p>
-                    <p class="text-xs mt-2">（演示版，实际数据将从服务器加载）</p>
+          }
+          
+          container.innerHTML = conversations.map(conv => `
+            <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer border-b border-slate-50 transition-colors" 
+                 onclick="openChat(${conv.userId}, '${conv.bookId || ''}')">
+              <div class="relative">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                  <iconify-icon class="text-2xl text-blue-600" icon="solar:user-circle-bold"></iconify-icon>
                 </div>
+                ${conv.unreadCount > 0 ? `
+                  <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
+                    ${conv.unreadCount > 9 ? '9+' : conv.unreadCount}
+                  </span>
+                ` : ''}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-medium text-slate-800">${conv.nickname}</h4>
+                  <span class="text-xs text-slate-400">${formatTime(conv.lastMessageTime)}</span>
+                </div>
+                <p class="text-sm text-slate-500 truncate mt-1">${conv.lastMessage}</p>
+                ${conv.bookTitle ? `<p class="text-xs text-blue-500 mt-1">关于: ${conv.bookTitle}</p>` : ''}
+              </div>
+            </div>
+          `).join('');
+        })
+        .catch(err => console.error('加载消息列表失败：', err));
+    }
+
+    function openChat(partnerId, bookId) {
+      currentChatPartnerId = partnerId;
+      currentBookId = bookId && bookId !== 'null' ? parseInt(bookId) : null;
+      
+      document.getElementById('chatModal').classList.remove('hidden');
+      loadChatHistory();
+      
+      fetch('/api/messages/mark-read', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId: user.id, otherUserId: partnerId })
+      });
+    }
+
+    function loadChatHistory() {
+      fetch(`/api/messages/conversation/${currentChatPartnerId}?userId=${user.id}`)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('chatPartnerName').textContent = data.nickname;
+          
+          const bookTitle = data.messages.length > 0 && data.messages[0].bookId ? 
+            `关于: ${data.messages[0].bookTitle || '图书'}` : '';
+          document.getElementById('chatBookTitle').textContent = bookTitle;
+          
+          const messagesArea = document.getElementById('messagesArea');
+          messagesArea.innerHTML = data.messages.map(msg => {
+            const isMe = msg.senderId === user.id;
+            return `
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[70%] ${isMe ? 'bg-blue-600 text-white' : 'bg-white text-slate-800'} 
+                            rounded-2xl px-4 py-3 shadow-sm">
+                  <p class="text-sm">${msg.content}</p>
+                  <p class="text-xs ${isMe ? 'text-blue-200' : 'text-slate-400'} mt-1">
+                    ${formatTime(msg.createdAt)}
+                  </p>
+                </div>
+              </div>
             `;
-            setTimeout(() => {
-                if (chatMessages) {
-                    const now = new Date();
-                    const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
-                    chatMessages.innerHTML = `
-                        <div class="flex items-start gap-2">
-                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                                <iconify-icon class="text-blue-600 text-sm" icon="solar:user-circle-linear"></iconify-icon>
-                            </div>
-                            <div class="max-w-[70%]">
-                                <div class="chat-bubble-other px-4 py-2 text-sm">
-                                    你好，我是${name}，请问有什么可以帮您？
-                                </div>
-                                <p class="text-[10px] text-slate-400 mt-1">${timeStr}</p>
-                            </div>
-                        </div>
-                    `;
-                }
-            }, 100);
+          }).join('');
+          
+          messagesArea.scrollTop = messagesArea.scrollHeight;
+        })
+        .catch(err => console.error('加载聊天记录失败：', err));
+    }
+
+    document.getElementById('messageForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const content = document.getElementById('messageInput').value.trim();
+      if (!content) return;
+      
+      fetch('/api/messages/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          senderId: user.id,
+          receiverId: currentChatPartnerId,
+          content: content,
+          bookId: currentBookId
+        })
+      })
+      .then(res => res.json())
+      .then(result => {
+        if (result.success) {
+          document.getElementById('messageInput').value = '';
+          loadChatHistory();
+        } else {
+          alert(result.message || '发送失败');
         }
-    }
-    function highlightConversation(element) {
-        document.querySelectorAll('.flex.items-center.gap-3.p-4').forEach(item => {
-            item.classList.remove('active-conversation');
-        });
-        element.classList.add('active-conversation');
-    }
-    document.querySelectorAll('.flex.items-center.gap-3.p-4.cursor-pointer').forEach(item => {
-        item.addEventListener('click', function() {
-            highlightConversation(this);
-        });
+      })
+      .catch(err => {
+        console.error('发送消息失败：', err);
+        alert('发送失败');
+      });
     });
-</script>
-<style>
-.hide-scrollbar::-webkit-scrollbar { display: none; }
-</style>
+
+    document.getElementById('backToList').addEventListener('click', function() {
+      document.getElementById('chatModal').classList.add('hidden');
+      loadConversations();
+    });
+
+    document.getElementById('closeChat').addEventListener('click', function() {
+      document.getElementById('chatModal').classList.add('hidden');
+      loadConversations();
+    });
+
+    function formatTime(timeStr) {
+      if (!timeStr) return '';
+      const date = new Date(timeStr);
+      const now = new Date();
+      const diff = now - date;
+      
+      if (diff < 60000) return '刚刚';
+      if (diff < 3600000) return Math.floor(diff / 60000) + '分钟前';
+      if (diff < 86400000) return Math.floor(diff / 3600000) + '小时前';
+      if (diff < 604800000) return Math.floor(diff / 86400000) + '天前';
+      
+      return date.toLocaleDateString('zh-CN');
+    }
+
+    function handleQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const sellerId = params.get('sellerId');
+      const bookId = params.get('bookId');
+      
+      if (sellerId) {
+        openChat(parseInt(sellerId), bookId);
+      } else {
+        loadConversations();
+      }
+    }
+    
+    if (checkLogin()) {
+      handleQueryParams();
+    }
+  </script>
 </body>
 </html>

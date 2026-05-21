@@ -207,6 +207,7 @@
                     const result = await response.json();
                     console.log('登录成功！', result);
                     localStorage.setItem('user', JSON.stringify(result.user));
+                    localStorage.setItem('token', result.token);
                     alert('登录成功！欢迎回来，' + result.user.nickname);
                     window.location.href = '/';
                 } else {

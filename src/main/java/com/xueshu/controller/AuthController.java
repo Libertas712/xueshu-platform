@@ -2,6 +2,7 @@ package com.xueshu.controller;
 
 import com.xueshu.entity.User;
 import com.xueshu.repository.UserRepository;
+import com.xueshu.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,11 +13,13 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> request) {
@@ -27,13 +30,19 @@ public class AuthController {
         if (userOpt.isEmpty()) {
             userOpt = userRepository.findByPhone(username);
         }
+        if (userOpt.isEmpty()) {
+            userOpt = userRepository.findByStudentId(username);
+        }
 
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             if (user.getPassword().equals(password)) {
+                String token = jwtUtil.generateToken(user.getId(), user.getUsername());
+                
                 Map<String, Object> response = new HashMap<>();
                 response.put("success", true);
                 response.put("message", "登录成功");
+                response.put("token", token);
                 response.put("user", user);
                 return ResponseEntity.ok(response);
             }
@@ -93,5 +102,13 @@ public class AuthController {
                     return ResponseEntity.ok(userRepository.save(existingUser));
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Map<String, Object>> logout() {
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "退出登录成功");
+        return ResponseEntity.ok(response);
     }
 }
